@@ -22,8 +22,10 @@ public partial class MinimalUI
         if (__0 || ui == null || !ui.compact || !ui.panel ||
             ____gameObject != ui.panel.gameObject || !ui.bridge.gameObject.activeInHierarchy)
             return true;
-        return !ui.bridge.rect.Contains(ui.bridge.InverseTransformPoint(
-            BongoCat.OSSpecific.TransparentWindow.MousePosition));
+        var pointer = BongoCat.OSSpecific.TransparentWindow.MousePosition;
+        if (ui.backing && ui.backing.gameObject.activeInHierarchy &&
+            ui.backing.rect.Contains(ui.backing.InverseTransformPoint(pointer))) return false;
+        return !ui.bridge.rect.Contains(ui.bridge.InverseTransformPoint(pointer));
     }
 
     void BindSettings()
@@ -55,6 +57,7 @@ public partial class MinimalUI
         empty.Apply(false, true);
         hit.GetComponent<RawImage>().texture = empty;
         hit.SetActive(false);
+        BindSideTabs();
         current = this;
         if (!focusHook)
         {
@@ -66,7 +69,9 @@ public partial class MinimalUI
 
     void UpdateSettingsLayout()
     {
-        bool active = opt.Enabled && settings.gameObject.activeInHierarchy;
+        // Keep the outer frame and input region stable when the active page
+        // changes. Otherwise the header jumps away from the pointer.
+        bool active = opt.Enabled && panel.gameObject.activeInHierarchy;
         if (!active && bridge.gameObject.activeSelf) bridge.gameObject.SetActive(false);
         if (active == compact) return;
         compact = active;

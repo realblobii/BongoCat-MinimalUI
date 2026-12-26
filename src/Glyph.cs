@@ -14,7 +14,7 @@ public sealed class Glyph : RawImage
     {
         used = true; index = id;
         offset = new Vector3(x, y, 0);
-        uvRect = new Rect(id % 4 * .25f, id / 4 / 3f, .25f, 1f / 3);
+        uvRect = new Rect(id % 4 * .25f, id / 4 * .25f, .25f, .25f);
         rectTransform.sizeDelta = Vector2.one * size * 1.5f / Mathf.Max(.01f, transform.parent.lossyScale.x);
         transform.localRotation = Quaternion.Euler(0, 0, angle);
         gameObject.SetActive(true);
@@ -27,6 +27,7 @@ public sealed class Glyph : RawImage
     {
         Vector2 v = transform.InverseTransformPoint(p);
         v = v / rectTransform.rect.width + Vector2.one * .5f;
+        if (index == 11 && v.y >= 0 && v.y < .5f && Mathf.Abs(v.x - .5f) <= .36f) return true;
         if (index == 11 && (v - Vector2.one * .5f).sqrMagnitude < .09f) return true;
         int x = (int)(v.x * N), y = (int)(v.y * N);
         return x >= 0 && y >= 0 && x < N && y < N && mask[Address(index, x, y)].a > 50;
@@ -40,12 +41,12 @@ public sealed class Glyph : RawImage
     }
     public static Texture2D MakeAtlas(Options o, float[] widths, out Color32[] pixels)
     {
-        var tex = new Texture2D(4 * N, 3 * N, TextureFormat.RGBA32, true);
-        pixels = new Color32[12 * N * N];
+        var tex = new Texture2D(4 * N, 4 * N, TextureFormat.RGBA32, true);
+        pixels = new Color32[16 * N * N];
         Color fill = Parse(o.TextColor, Color.white), edge = Parse(o.OutlineColor, Color.black);
         var asm = typeof(Glyph).Assembly;
         using var r = new BinaryReader(asm.GetManifestResourceStream(System.Array.Find(asm.GetManifestResourceNames(), n => n.EndsWith("Glyphs.bin"))));
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 16; i++)
         {
             widths[i] = r.ReadByte() / 128f;
             float stroke = Mathf.Clamp(128 * (i == 11 ? o.SettingsIconOutlineWidth / Mathf.Max(10, o.SettingsIconSize) : o.OutlineWidth / Mathf.Max(10, o.FontSize)), 0, 27);

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using BongoCat;
 using System.Reflection;
-[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.1.0", "realblobii")]
+[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.2.0", "realblobii")]
 [assembly: MelonGame("Irox Games", "BongoCat")]
 public partial class MinimalUI : MelonMod
 {
@@ -21,7 +21,7 @@ public partial class MinimalUI : MelonMod
     float lastScale;
     Texture2D atlas;
     Color32[] pixels;
-    readonly float[] widths = new float[12];
+    readonly float[] widths = new float[16];
     readonly Vector3[] corners = new Vector3[4];
     public override void OnInitializeMelon()
     {
@@ -73,7 +73,7 @@ public partial class MinimalUI : MelonMod
         last = null;
         menu.enabled = !(opt.Enabled && opt.SmartMenuPositioning);
         UpdateSettingsLayout();
-        if (!opt.Enabled) return;
+        if (!opt.Enabled) { UpdateSideTabs(); return; }
         if (atlas) UnityEngine.Object.Destroy(atlas);
         atlas = Glyph.MakeAtlas(opt, widths, out pixels);
         foreach (var g in glyphs) { g.texture = atlas; g.mask = pixels; }
@@ -84,7 +84,7 @@ public partial class MinimalUI : MelonMod
         if (!counter) Bind();
         if (dirty) Refresh();
         UpdateSettingsLayout();
-        if (!opt.Enabled) return;
+        if (!opt.Enabled) { UpdateSideTabs(); return; }
         Rect cat = Cat.Instance.RestingWorldRect;
         float scale = opt.FollowCatScale ? SettingsManager.Instance.CatScaleSetting.GetRealScaleFactor() : 1f;
         if (last != counter.text || scale != lastScale)
@@ -116,6 +116,7 @@ public partial class MinimalUI : MelonMod
         if (opt.SmartMenuPositioning && menu.gameObject.activeInHierarchy)
             PlaceMenu(cat, anchor.y + rise + curve, anchor.y - rise);
         UpdateBridge(cat, anchor);
+        UpdateSideTabs();
     }
     bool shown = true;
     float half, rise, curve;
@@ -123,7 +124,7 @@ public partial class MinimalUI : MelonMod
     {
         string digits = value.Replace(" ", "").Replace(",", "");
         if (!long.TryParse(digits, out long number)) number = 0;
-        string s = number.ToString(opt.ShowThousandsSeparator ? "N0" : "0", System.Globalization.CultureInfo.InvariantCulture);
+        string s = CountFormat.Display(number, opt.ShowThousandsSeparator);
         float size = Mathf.Clamp(opt.FontSize, 10, 100);
         float icon = opt.ShowSettingsIcon ? Mathf.Clamp(opt.SettingsIconSize, 10, 90) : 0;
         float gap = Mathf.Max(0, opt.CharacterSpacing) + opt.OutlineWidth * 1.25f;
@@ -142,13 +143,13 @@ public partial class MinimalUI : MelonMod
             float w = widths[id] * size;
             float u = (cursor + w / 2) * 2 / span;
             float angle = Mathf.Atan(-4 * curve * u / (span * scale)) * 57.29578f;
-            glyphs[i].Show(id, (cursor + w / 2 - extra / 2) * scale, curve * (1 - u * u) - (id == 10 ? size * .32f * scale : 0), angle, size * scale);
+            glyphs[i].Show(id, (cursor + w / 2 - extra / 2) * scale, curve * (1 - u * u) - (size * scale * (id == 10 ? .32f : id == 12 ? .25f : id == 14 ? .08f : 0)), angle, size * scale);
             cursor += w + gap;
         }
-        if (icon > 0) glyphs[16].Show(11, (span + extra - icon) * scale / 2, 0, 0, icon * scale);
+        if (icon > 0) glyphs[16].Show(11, (span + extra - icon) * scale / 2, -3 * scale, 0, icon * scale);
         else glyphs[16].Hide();
     }
-    static int Index(char c) => c == ',' ? 10 : c - '0';
+    static int Index(char c) => "0123456789,*.kmb".IndexOf(c);
     void PlaceMenu(Rect cat, float top, float bottom)
     {
         var root = (RectTransform)menu.transform;
@@ -164,6 +165,8 @@ public partial class MinimalUI : MelonMod
         }
         root.GetWorldCorners(corners);
         bounds = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+        // Center the panel itself. Allow side tabs to shift it only at an edge.
+        float panelCenter = bounds.center.x;
         foreach (var t in tabs) if (t.gameObject.activeInHierarchy) Include(t);
         for (int i = 0; i < windows.childCount; i++)
         {
@@ -175,7 +178,7 @@ public partial class MinimalUI : MelonMod
         float below = Mathf.Min(cat.yMin, bottom) - opt.MenuGap;
         float room = Screen.height - pad - above;
         float y = room >= bounds.height || room >= below - pad ? above : below - bounds.height;
-        float x = Mathf.Clamp(cat.center.x - bounds.width / 2, pad, Mathf.Max(pad, Screen.width - pad - bounds.width));
+        float x = Mathf.Clamp(cat.center.x - (panelCenter - bounds.xMin), pad, Mathf.Max(pad, Screen.width - pad - bounds.width));
         y = Mathf.Clamp(y, pad, Mathf.Max(pad, Screen.height - pad - bounds.height));
         var delta = new Vector3(x - bounds.xMin, y - bounds.yMin, 0);
         if (delta.sqrMagnitude > .01f) root.position += delta;

@@ -6,7 +6,7 @@ import numpy as np
 font = ImageFont.truetype('assets/Fredoka[wdth,wght].ttf', 128)
 font.set_variation_by_axes([700, 105])
 with open('assets/Glyphs.bin','wb') as out:
-    for ch in '0123456789,*':
+    for ch in '0123456789,*.kmb':
         im = Image.new('L',(192,192))
         draw = ImageDraw.Draw(im)
         if ch == '*':

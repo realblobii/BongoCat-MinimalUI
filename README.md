@@ -4,11 +4,33 @@ A cosmetic MelonLoader mod for the native Linux version of Bongo Cat. A curved, 
 
 ![Live counter at 1.25× cat scale](screenshots/counter.png)
 
-## Settings in v1.1.0
+## Compact tap counts
 
-The seven native categories now sit in three columns above the settings controls. Quit and Restart share the last row with Other. Move the pointer straight from the gear to the panel, or diagonally to a category. An invisible area connects the cat and panel while Settings is open. This area receives pointer events, so close Settings to click the desktop underneath.
+Counts through 9,999 stay exact. At 10,000, the counter switches to three significant digits using lowercase k, m and b. The decimal point stays consistent across locales. Rounding carries across units, so 999,500 displays as 1.00m.
 
-To upgrade from v1.0.0, close the game and run `bash install.sh` from the extracted v1.1.0 release. Your preferences carry over.
+| Taps | Display |
+|---:|---:|
+| 10,000 | 10.0k |
+| 123,456 | 123k |
+| 1,234,567 | 1.23m |
+| 12,345,678 | 12.3m |
+| 123,456,789 | 123m |
+| 1,000,000,000 | 1.00b |
+
+![In-game formatting examples with temporary display values](screenshots/formatting.jpg)
+
+## Menu and settings
+
+The gear sits three layout units lower and accepts clicks farther below its center. The inventory buttons share a solid backing that covers the gaps. Switching between top-level tabs keeps the panel size and hover area stable.
+
+| Inventory | Settings |
+|---|---|
+| ![Inventory side strip](screenshots/inventory.png) | ![Settings grid](screenshots/settings.png) |
+
+
+The seven native categories now sit in three columns above the settings controls. Quit and Restart share the last row with Other. Move the pointer straight from the gear to the panel, or diagonally to a category. An invisible area connects the cat and panel while the menu is open. This area receives pointer events, so close Settings to click the desktop underneath.
+
+To upgrade from an earlier release, close the game and run `bash install.sh` from the extracted v1.2.0 release. Your preferences carry over.
 
 ## Compatibility
 
@@ -68,7 +90,7 @@ Positive offsets move the counter right and up. Spacing and size are measured be
 
 ## Build
 
-Use a .NET SDK with .NET 8 targeting support. After configuring the loader and Linux runtime as above, run `./build.sh`. The result is `bin/Release/net472/BongoCat-MinimalUI.dll`. Running `./install.sh` from a source checkout also builds required tools on a fresh install. The precomputed glyph atlas is embedded into the mod. To regenerate it, run `python tools/atlas.py` with Pillow, NumPy and SciPy installed.
+Use a .NET SDK with .NET 8 targeting support. After configuring the loader and Linux runtime as above, run `./build.sh`. The result is `bin/Release/net472/BongoCat-MinimalUI.dll`. Running `./install.sh` from a source checkout also builds required tools on a fresh install. Run `dotnet run --project tools/CountTests` to check compact formatting. The precomputed glyph atlas is embedded into the mod. To regenerate it, run `python tools/atlas.py` with Pillow, NumPy and SciPy installed.
 
 ## Troubleshooting and rollback
 

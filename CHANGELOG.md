@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.2.0
+
+- Added a solid, continuous background behind the inventory side tabs.
+- Lowered the gear by three layout units and expanded its lower hit area.
+- Display 10,000 taps and above with three significant digits and k, m or b suffixes.
+- Includes the v1.1.1 local fixes below.
+
+## v1.1.1
+
+- Keep the full menu frame and hover area active across top-level tab changes. Switching away from Settings no longer shrinks the panel under the pointer.
+- Center the main frame independently of side tabs where screen space permits.
+
 ## v1.1.0
 
 - Arrange the seven native settings categories in three columns above the scrollable controls.
