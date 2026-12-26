@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+    <DebugType>none</DebugType><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+<ItemGroup><Reference Include="$(Game)/MelonLoader/net472/Mono.Cecil.dll"/></ItemGroup>
+</Project>

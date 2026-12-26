@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DebugType>none</DebugType>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <EnableFrameworkPathOverride>false</EnableFrameworkPathOverride>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    <NoStdLib>true</NoStdLib>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <FrameworkPathOverride>$(Game)/UserData/MonoLinux</FrameworkPathOverride>
+    <Managed>$(Game)/BongoCat_Data/Managed</Managed>
+    <Loader>$(Game)/MelonLoader</Loader>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tools/**"/>
+    <Reference Include="$(Game)/UserData/MonoLinux/mscorlib.dll;$(Loader)/Dependencies/MonoBleedingEdgePatches/System.dll;$(Loader)/Dependencies/MonoBleedingEdgePatches/System.Core.dll;$(Managed)/UnityEngine*.dll;$(Managed)/Unity.TextMeshPro.dll;$(Managed)/Assembly-CSharp.dll;$(Loader)/net35/MelonLoader.dll" Private="false"/>
+    <EmbeddedResource Include="assets/Glyphs.bin" />
+  </ItemGroup>
+</Project>
