@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using BongoCat;
 using System.Reflection;
-[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.2.0", "realblobii")]
+[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.3.0", "realblobii")]
 [assembly: MelonGame("Irox Games", "BongoCat")]
 public partial class MinimalUI : MelonMod
 {

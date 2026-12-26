@@ -58,6 +58,7 @@ public partial class MinimalUI
         hit.GetComponent<RawImage>().texture = empty;
         hit.SetActive(false);
         BindSideTabs();
+        BindFooter();
         current = this;
         if (!focusHook)
         {
@@ -75,6 +76,7 @@ public partial class MinimalUI
         if (!active && bridge.gameObject.activeSelf) bridge.gameObject.SetActive(false);
         if (active == compact) return;
         compact = active;
+        SetFooter(active);
         sidePosition.enabled = categoryLayout.enabled = !active;
         panel.sizeDelta = active ? nativeSize + new Vector2(56, 98) : nativeSize;
         content.sizeDelta = active ? new Vector2(nativeContentSize.x, 352) : nativeContentSize;
@@ -88,10 +90,10 @@ public partial class MinimalUI
             for (int i = 0; i < categoryRow.childCount; i++)
             {
                 var item = (RectTransform)categoryRow.GetChild(i);
-                int j = i - 1;
-                float x = i == 0 ? 49 : 48 + 102 * Mathf.Min(j / 2, 2);
-                float y = i == 0 || j == 6 ? -78 : -14 - 32 * (j % 2);
-                item.sizeDelta = i == 0 ? new Vector2(100, 32) : new Vector2(96, 28);
+                int j = i;
+                float x = j == 6 ? 150 : 48 + 102 * (j / 2);
+                float y = j == 6 ? -78 : -14 - 32 * (j % 2);
+                item.sizeDelta = j == 6 ? new Vector2(300, 28) : new Vector2(96, 28);
                 item.anchoredPosition = new Vector2(x, y);
             }
         }
