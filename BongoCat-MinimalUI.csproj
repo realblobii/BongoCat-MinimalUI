@@ -14,7 +14,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="tools/**"/>
-    <Reference Include="$(Game)/UserData/MonoLinux/mscorlib.dll;$(Loader)/Dependencies/MonoBleedingEdgePatches/System.dll;$(Loader)/Dependencies/MonoBleedingEdgePatches/System.Core.dll;$(Managed)/UnityEngine*.dll;$(Managed)/Unity.TextMeshPro.dll;$(Managed)/Assembly-CSharp.dll;$(Loader)/net35/MelonLoader.dll" Private="false"/>
+    <Reference Include="$(Game)/UserData/MonoLinux/mscorlib.dll;$(Loader)/Dependencies/MonoBleedingEdgePatches/System.dll;$(Loader)/Dependencies/MonoBleedingEdgePatches/System.Core.dll;$(Managed)/UnityEngine*.dll;$(Managed)/Unity.TextMeshPro.dll;$(Managed)/Assembly-CSharp.dll;$(Loader)/net35/MelonLoader.dll;$(Loader)/net35/0Harmony.dll" Private="false"/>
     <EmbeddedResource Include="assets/Glyphs.bin" />
   </ItemGroup>
 </Project>

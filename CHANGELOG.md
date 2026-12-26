@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0
+
+- Arrange the seven native settings categories in three columns above the scrollable controls.
+- Extend the hover area from the cat to the full panel while Settings is open.
+- Ignore transient focus loss over the open settings area on focus-follows-mouse desktops.
+
 ## v1.0.0
 
 - Added a curved Fredoka counter with outlined digits and a rounded gear.

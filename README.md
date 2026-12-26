@@ -4,6 +4,12 @@ A cosmetic MelonLoader mod for the native Linux version of Bongo Cat. A curved, 
 
 ![Live counter at 1.25× cat scale](screenshots/counter.png)
 
+## Settings in v1.1.0
+
+The seven native categories now sit in three columns above the settings controls. Quit and Restart share the last row with Other. Move the pointer straight from the gear to the panel, or diagonally to a category. An invisible area connects the cat and panel while Settings is open. This area receives pointer events, so close Settings to click the desktop underneath.
+
+To upgrade from v1.0.0, close the game and run `bash install.sh` from the extracted v1.1.0 release. Your preferences carry over.
+
 ## Compatibility
 
 Tested with Steam AppID 3419430, game 1.1, Unity 6000.2.8f1 Mono x86-64, MelonLoader 0.7.5, X11, i3 and picom. The game must cover its selected monitor for the screen bounds to match that display. The installer leaves monitor selection and window manager rules alone.
@@ -74,7 +80,7 @@ Use a .NET SDK with .NET 8 targeting support. After configuring the loader and L
 
 ## In-game checks
 
-The following corner tests used the earlier spacing preset. The screenshot above shows the release defaults.
+These v1.0.0 corner tests show the earlier sidebar layout and spacing. In v1.1.0 the category buttons are inside the panel.
 
 | Left | Right |
 |---|---|

@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using BongoCat;
 using System.Reflection;
-[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.0.0", "realblobii")]
+[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.1.0", "realblobii")]
 [assembly: MelonGame("Irox Games", "BongoCat")]
-public class MinimalUI : MelonMod
+public partial class MinimalUI : MelonMod
 {
     static T Field<T>(object o, string name) => (T)o.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic).GetValue(o);
     Options opt;
@@ -50,6 +50,7 @@ public class MinimalUI : MelonMod
             obj.transform.SetParent(i == 16 ? gear : frame, false);
             glyphs[i] = obj.GetComponent<Glyph>();
         }
+        BindSettings();
         gear.GetComponent<Button>().onClick.AddListener(OpenSettings);
         dirty = true;
         LoggerInstance.Msg("Bound native counter and menu");
@@ -71,6 +72,7 @@ public class MinimalUI : MelonMod
         foreach (var g in glyphs) g.gameObject.SetActive(false);
         last = null;
         menu.enabled = !(opt.Enabled && opt.SmartMenuPositioning);
+        UpdateSettingsLayout();
         if (!opt.Enabled) return;
         if (atlas) UnityEngine.Object.Destroy(atlas);
         atlas = Glyph.MakeAtlas(opt, widths, out pixels);
@@ -81,6 +83,7 @@ public class MinimalUI : MelonMod
         if (!Pets.Instance || !Cat.Instance || !SettingsManager.Instance) return;
         if (!counter) Bind();
         if (dirty) Refresh();
+        UpdateSettingsLayout();
         if (!opt.Enabled) return;
         Rect cat = Cat.Instance.RestingWorldRect;
         float scale = opt.FollowCatScale ? SettingsManager.Instance.CatScaleSetting.GetRealScaleFactor() : 1f;
@@ -112,6 +115,7 @@ public class MinimalUI : MelonMod
         }
         if (opt.SmartMenuPositioning && menu.gameObject.activeInHierarchy)
             PlaceMenu(cat, anchor.y + rise + curve, anchor.y - rise);
+        UpdateBridge(cat, anchor);
     }
     bool shown = true;
     float half, rise, curve;
