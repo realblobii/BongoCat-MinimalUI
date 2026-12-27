@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using BongoCat;
 using System.Reflection;
-[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.3.0", "realblobii")]
+[assembly: MelonInfo(typeof(MinimalUI), "BongoCat-MinimalUI", "1.4.0", "realblobii")]
 [assembly: MelonGame("Irox Games", "BongoCat")]
 public partial class MinimalUI : MelonMod
 {
@@ -25,8 +25,10 @@ public partial class MinimalUI : MelonMod
     readonly Vector3[] corners = new Vector3[4];
     public override void OnInitializeMelon()
     {
+        BindController();
         MelonPreferences.CreateCategory<Options>("MinimalUI");
         MelonPreferences.Save();
+        ConfigureDiscordPrivacy();
     }
     public override void OnPreferencesLoaded(string path) { dirty = true; }
     void Bind()
@@ -194,4 +196,6 @@ public class Options
     public bool TransparentBackground = true, FollowCatScale = true, SmartMenuPositioning = true;
     public float MenuScreenPadding = 12, MenuGap = 8;
     public bool AutoHide = false;
+    public bool ControllerTaps = true;
+    public bool HideDiscordActivity = true;
 }

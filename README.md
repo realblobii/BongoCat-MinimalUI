@@ -1,6 +1,6 @@
 # BongoCat-MinimalUI
 
-A free cosmetic mod for Bongo Cat on native Linux. The outlined tap counter follows your cat and scales with it. Counts stay exact through 9,999, then shorten to `10.0k`, `123k`, `1.23m` or `2.15b`. Only the display changes.
+A free UI and input mod for Bongo Cat on native Linux. The outlined tap counter follows your cat and scales with it. Counts stay exact through 9,999, then shorten to `10.0k`, `123k`, `1.23m` or `2.15b`. Rounding only changes the display.
 
 ![Bongo Cat with a curved counter and settings gear](screenshots/counter.png)
 
@@ -25,6 +25,14 @@ The usual shortcuts sit at the bottom left. **Quit** and **Restart** are at the 
 | Settings | Inventory |
 |---|---|
 | ![Settings categories and footer](screenshots/settings.png) | ![Inventory with continuous side tabs](screenshots/inventory.png) |
+
+## Controller and Discord
+
+**Controller taps** work with one Linux joystick at a time. Buttons, the D-pad, bumpers and triggers each register once per press. Stick movement and stick clicks are ignored. Tested with a PowerA wired Switch controller. Set `ControllerTaps = false` to return to the game’s input handling.
+
+**Discord Rich Presence** is off by default, including Discord lobby invites. To restore the game’s own setting, set `HideDiscordActivity = false` and restart Bongo Cat. Steam multiplayer is unchanged.
+
+Discord clients can detect running games separately. If the game still appears, disable sharing for Bongo Cat in your client. In Vesktop, use IgnoreActivities in blacklist mode with `1348052742240735252, 1480978256919265390`. The DLL does not edit your Discord settings.
 
 ## Preferences
 
@@ -54,6 +62,8 @@ SmartMenuPositioning = true
 MenuScreenPadding = 12.0
 MenuGap = 8.0
 AutoHide = false
+ControllerTaps = true
+HideDiscordActivity = true
 ```
 
 Positive offsets move the counter right and up. Spacing and size are measured before cat scaling. AutoHide adds proximity hiding to native visibility controls. MenuScreenPadding reserves screen space plus clearance for the close button. Extremely large UI scales can exceed the available screen area. Reduce UI scale if this happens.

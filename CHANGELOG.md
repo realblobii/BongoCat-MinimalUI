@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.0
+
+- Added Linux controller taps for buttons, bumpers, triggers and D-pad presses. Sticks are excluded.
+- Disabled Bongo Cat’s Discord Rich Presence by default. Discord client game detection is separate.
+
 ## v1.3.0
 
 - Quit and Restart are now at the bottom right on every menu tab. The other shortcuts are grouped on the left.
